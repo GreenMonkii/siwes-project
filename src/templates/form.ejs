@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title><%= title || 'Add Office Record' %></title>
+
+  <!-- FigTree Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+  <!-- Minimal site stylesheet served from /css -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <% /* Short alias for form values to keep markup tidy */ %>
+  <% const f = (typeof form === 'object' && form) ? form : {}; %>
+
+  <main class="container">
+    <header class="site-header">
+      <h1 class="title">Add Office Record</h1>
+      <nav class="nav">
+        <a class="nav-link" href="/records">View records</a>
+      </nav>
+    </header>
+
+    <% /* Error banner: rendered when `error` is provided by the server */ %>
+    <% if (typeof error === 'string' && error.trim()) { %>
+      <div class="error-banner" role="alert"><%= error %></div>
+    <% } %>
+
+    <% /* Clean, accessible form. Server expects POST /form with these names. */ %>
+    <form class="form" action="/form" method="post" novalidate>
+      <div class="field">
+        <label for="company" class="label">Company <span class="required"></label>
+        <input id="company" name="company" class="input" type="text" required
+               placeholder="e.g. DHL" value="<%= (f.company || '') %>">
+      </div>
+
+      <div class="field">
+        <label for="address" class="label">Address</label>
+        <input id="address" name="address" class="input" type="text"
+               placeholder="Street address" value="<%= (f.address || '') %>">
+      </div>
+
+      <div class="row">
+        <div class="field half">
+          <label for="city" class="label">City</label>
+          <input id="city" name="city" class="input" type="text"
+                 placeholder="City" value="<%= (f.city || '') %>">
+        </div>
+
+        <div class="field half">
+          <label for="contact_person" class="label">Contact person</label>
+          <input id="contact_person" name="contact_person" class="input" type="text"
+                 placeholder="Name" value="<%= (f.contact_person || '') %>">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field half">
+          <label for="phone" class="label">Phone</label>
+          <input id="phone" name="phone" class="input" type="tel"
+                 placeholder="+1 (555) 555-5555" value="<%= (f.phone || '') %>">
+        </div>
+
+        <div class="field half">
+          <label for="email" class="label">Email</label>
+          <input id="email" name="email" class="input" type="email"
+                 placeholder="contact@example.com" value="<%= (f.email || '') %>">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" type="submit">Save record</button>
+        <a class="btn ghost" href="/records">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <!-- Minimal inline accessibility helper: announce validation failure (optional) -->
+  <script>
+    (function () {
+      // If server provided an error, focus it so screen readers announce it.
+      var banner = document.querySelector('.error-banner');
+      if (banner && banner.focus) banner.setAttribute('tabindex', '-1'), banner.focus();
+    }());
+  </script>
+</body>
+</html>

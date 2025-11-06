@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title || 'Error' %></title>
+
+    <!-- FigTree font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+      /* Small local adjustments for the error page */
+      .error-wrap { max-width:720px; margin:48px auto; padding:28px; }
+      .error-code { font-size:14px; color:var(--muted); margin-bottom:6px; }
+      .error-msg { margin:12px 0 18px; font-size:18px; color:#b91c1c; font-weight:600; }
+      .stack { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace; font-size:13px; color:var(--muted); background:#fff6f6; padding:12px; border-radius:8px; border:1px solid #fee2e2; white-space:pre-wrap; }
+    </style>
+  </head>
+
+  <body>
+    <main class="container error-wrap" role="main">
+      <header class="site-header">
+        <h1 class="title">Something went wrong</h1>
+        <nav class="nav">
+          <a class="nav-link" href="/form">Form</a>
+          <a class="nav-link" href="/records">Records</a>
+        </nav>
+      </header>
+
+      <p class="error-code"><%= status || 500 %> · <span class="muted">An unexpected error occurred</span></p>
+
+      <% if (message) { %>
+        <div class="error-msg"><%= message %></div>
+      <% } else { %>
+        <div class="error-msg">An unexpected error occurred. Please try again.</div>
+      <% } %>
+
+      <% /* If a stack is provided (only in dev), show it for debugging */ %>
+      <% if (stack) { %>
+        <section aria-labelledby="stack-heading">
+          <h2 id="stack-heading" class="small muted">Debug information</h2>
+          <pre class="stack"><%= stack %></pre>
+        </section>
+      <% } %>
+
+      <div style="margin-top:18px;">
+        <a class="btn ghost" href="javascript:history.back()">Go back</a>
+        <a class="btn primary" href="/form">Add record</a>
+      </div>
+
+      <footer class="site-footer" style="margin-top:20px;">
+        <small class="muted">If the problem persists, check logs or contact the administrator.</small>
+      </footer>
+    </main>
+  </body>
+</html>
