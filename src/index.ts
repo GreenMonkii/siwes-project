@@ -11,7 +11,7 @@ const templatesDir = path.join(__dirname, "templates");
 const cssDir = path.join(__dirname, "css");
 const publicDir = path.join(__dirname, "public");
 const dataDir = path.join(__dirname, "data");
-const dbPath = path.join(dataDir, "offices.db");
+const dbPath = path.join(dataDir, "devices.db");
 
 // Create data directory if it doesn't exist
 if (!fs.existsSync(dataDir)) {
@@ -21,16 +21,15 @@ if (!fs.existsSync(dataDir)) {
 // Initialize database
 const db = new Database(dbPath);
 
-// Create offices table
+// Create devices table
 db.exec(`
-  CREATE TABLE IF NOT EXISTS offices (
+  CREATE TABLE IF NOT EXISTS devices (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    company TEXT NOT NULL,
-    address TEXT,
-    city TEXT,
-    contact_person TEXT,
-    phone TEXT,
-    email TEXT,
+    name TEXT NOT NULL,
+    model TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    serial_number TEXT NOT NULL,
+    date TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )
 `);
@@ -60,7 +59,7 @@ app.get("/", (req: Request, res: Response) => {
 
 app.get("/form", (req: Request, res: Response) => {
   res.render("form", {
-    title: "Add Office Record",
+    title: "Add Device Record",
     font: "FigTree",
   });
 });
@@ -68,33 +67,71 @@ app.get("/form", (req: Request, res: Response) => {
 app.post(
   "/form",
   asyncHandler(async (req: Request, res: Response) => {
-    const { company, address, city, contact_person, phone, email } =
-      req.body || {};
+    const { name, model, quantity, serial_number, date } = req.body || {};
 
-    // Validate required field
-    if (!company || typeof company !== "string" || company.trim() === "") {
+    // Validate required fields
+    if (!name || typeof name !== "string" || name.trim() === "") {
       return res.status(400).render("form", {
-        title: "Add Office Record",
-        error: "Company name is required.",
-        form: { company, address, city, contact_person, phone, email },
+        title: "Add Device Record",
+        error: "Device name is required.",
+        form: { name, model, quantity, serial_number, date },
+        font: "FigTree",
+      });
+    }
+
+    if (!model || typeof model !== "string" || model.trim() === "") {
+      return res.status(400).render("form", {
+        title: "Add Device Record",
+        error: "Model is required.",
+        form: { name, model, quantity, serial_number, date },
+        font: "FigTree",
+      });
+    }
+
+    if (!quantity || isNaN(Number(quantity)) || Number(quantity) < 1) {
+      return res.status(400).render("form", {
+        title: "Add Device Record",
+        error: "Valid quantity is required.",
+        form: { name, model, quantity, serial_number, date },
+        font: "FigTree",
+      });
+    }
+
+    if (
+      !serial_number ||
+      typeof serial_number !== "string" ||
+      serial_number.trim() === ""
+    ) {
+      return res.status(400).render("form", {
+        title: "Add Device Record",
+        error: "Serial number is required.",
+        form: { name, model, quantity, serial_number, date },
+        font: "FigTree",
+      });
+    }
+
+    if (!date || typeof date !== "string" || date.trim() === "") {
+      return res.status(400).render("form", {
+        title: "Add Device Record",
+        error: "Date is required.",
+        form: { name, model, quantity, serial_number, date },
         font: "FigTree",
       });
     }
 
     // Insert new record
     const stmt = db.prepare(`
-      INSERT INTO offices
-        (company, address, city, contact_person, phone, email)
-      VALUES (?, ?, ?, ?, ?, ?)
+      INSERT INTO devices
+        (name, model, quantity, serial_number, date)
+      VALUES (?, ?, ?, ?, ?)
     `);
 
     stmt.run(
-      company.trim(),
-      address ? String(address).trim() : null,
-      city ? String(city).trim() : null,
-      contact_person ? String(contact_person).trim() : null,
-      phone ? String(phone).trim() : null,
-      email ? String(email).trim() : null,
+      name.trim(),
+      model.trim(),
+      Number(quantity),
+      serial_number.trim(),
+      date.trim(),
     );
 
     res.redirect("/records");
@@ -105,14 +142,14 @@ app.get(
   "/records",
   asyncHandler(async (req: Request, res: Response) => {
     const stmt = db.prepare(`
-      SELECT id, company, address, city, contact_person, phone, email, created_at
-      FROM offices ORDER BY created_at DESC
+      SELECT id, name, model, quantity, serial_number, date, created_at
+      FROM devices ORDER BY created_at DESC
     `);
 
     const rows = stmt.all();
 
     res.render("records", {
-      title: "Office Records",
+      title: "Device Records",
       records: rows,
       font: "FigTree",
     });
@@ -124,8 +161,8 @@ app.get(
   "/api/records",
   asyncHandler(async (req: Request, res: Response) => {
     const stmt = db.prepare(`
-      SELECT id, company, address, city, contact_person, phone, email, created_at
-      FROM offices ORDER BY created_at DESC
+      SELECT id, name, model, quantity, serial_number, date, created_at
+      FROM devices ORDER BY created_at DESC
     `);
 
     const rows = stmt.all();

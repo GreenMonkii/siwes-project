@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title><%= title || 'Office Records' %></title>
+  <title><%= title || 'Device Records' %></title>
 
   <!-- FigTree Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
 <body>
   <main class="container">
     <header class="site-header">
-      <h1 class="title">Office Records</h1>
+      <h1 class="title">Device Records</h1>
       <nav class="nav">
         <a class="nav-link" href="/form">Add record</a>
         <a class="nav-link" href="/api/records" target="_blank" rel="noopener noreferrer">JSON</a>
@@ -29,7 +29,7 @@
     <section class="records">
       <% if (!records || records.length === 0) { %>
         <div class="empty">
-          <p class="muted">No records yet. Use the <a href="/form">form</a> to add an office.</p>
+          <p class="muted">No records yet. Use the <a href="/form">form</a> to add a device.</p>
         </div>
       <% } else { %>
         <div class="meta">
@@ -42,7 +42,7 @@
             type="text"
             id="search-input"
             class="input"
-            placeholder="Search by company, city, contact, phone, or email..."
+            placeholder="Search by name, model, serial number, or date..."
             autocomplete="off"
           />
         </div>
@@ -50,22 +50,22 @@
         <table class="table">
           <thead>
             <tr>
-              <th>Company</th>
-              <th>City</th>
-              <th>Contact</th>
-              <th>Phone</th>
-              <th>Email</th>
+              <th>Name</th>
+              <th>Model</th>
+              <th>Quantity</th>
+              <th>Serial Number</th>
+              <th>Date</th>
               <th class="nowrap">Added</th>
             </tr>
           </thead>
           <tbody>
             <% records.forEach(function(r) { %>
               <tr class="record-row">
-                <td class="strong" data-label="company"><%= r.company || '-' %></td>
-                <td data-label="city"><%= r.city || '-' %></td>
-                <td data-label="contact"><%= r.contact_person || '-' %></td>
-                <td data-label="phone"><%= r.phone || '-' %></td>
-                <td data-label="email"><%= r.email || '-' %></td>
+                <td class="strong" data-label="name"><%= r.name || '-' %></td>
+                <td data-label="model"><%= r.model || '-' %></td>
+                <td data-label="quantity"><%= r.quantity || '-' %></td>
+                <td data-label="serial_number"><%= r.serial_number || '-' %></td>
+                <td data-label="date"><%= r.date || '-' %></td>
                 <td class="mono small"><time datetime="<%= r.created_at %>"><%= r.created_at %></time></td>
               </tr>
             <% }); %>
@@ -102,13 +102,13 @@
 
           rows.forEach(function (row) {
             // Get text content from all searchable cells
-            var company = row.querySelector('[data-label="company"]').textContent.toLowerCase();
-            var city = row.querySelector('[data-label="city"]').textContent.toLowerCase();
-            var contact = row.querySelector('[data-label="contact"]').textContent.toLowerCase();
-            var phone = row.querySelector('[data-label="phone"]').textContent.toLowerCase();
-            var email = row.querySelector('[data-label="email"]').textContent.toLowerCase();
+            var name = row.querySelector('[data-label="name"]').textContent.toLowerCase();
+            var model = row.querySelector('[data-label="model"]').textContent.toLowerCase();
+            var quantity = row.querySelector('[data-label="quantity"]').textContent.toLowerCase();
+            var serial_number = row.querySelector('[data-label="serial_number"]').textContent.toLowerCase();
+            var date = row.querySelector('[data-label="date"]').textContent.toLowerCase();
 
-            var searchableText = company + ' ' + city + ' ' + contact + ' ' + phone + ' ' + email;
+            var searchableText = name + ' ' + model + ' ' + quantity + ' ' + serial_number + ' ' + date;
 
             if (searchableText.indexOf(searchTerm) > -1) {
               row.style.display = '';

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title><%= title || 'Add Office Record' %></title>
+  <title><%= title || 'Add Device Record' %></title>
 
   <!-- FigTree Google Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 
   <main class="container">
     <header class="site-header">
-      <h1 class="title">Add Office Record</h1>
+      <h1 class="title">Add Device Record</h1>
       <nav class="nav">
         <a class="nav-link" href="/records">View records</a>
       </nav>
@@ -33,43 +33,35 @@
     <% /* Clean, accessible form. Server expects POST /form with these names. */ %>
     <form class="form" action="/form" method="post" novalidate>
       <div class="field">
-        <label for="company" class="label">Company <span class="required"></label>
-        <input id="company" name="company" class="input" type="text" required
-               placeholder="e.g. DHL" value="<%= (f.company || '') %>">
+        <label for="name" class="label">Device Name <span class="required">*</span></label>
+        <input id="name" name="name" class="input" type="text" required
+               placeholder="e.g. Laptop" value="<%= (f.name || '') %>">
       </div>
 
       <div class="field">
-        <label for="address" class="label">Address</label>
-        <input id="address" name="address" class="input" type="text"
-               placeholder="Street address" value="<%= (f.address || '') %>">
+        <label for="model" class="label">Model <span class="required">*</span></label>
+        <input id="model" name="model" class="input" type="text" required
+               placeholder="e.g. Dell XPS 15" value="<%= (f.model || '') %>">
       </div>
 
       <div class="row">
         <div class="field half">
-          <label for="city" class="label">City</label>
-          <input id="city" name="city" class="input" type="text"
-                 placeholder="City" value="<%= (f.city || '') %>">
+          <label for="quantity" class="label">Quantity <span class="required">*</span></label>
+          <input id="quantity" name="quantity" class="input" type="number" required min="1"
+                 placeholder="1" value="<%= (f.quantity || '') %>">
         </div>
 
         <div class="field half">
-          <label for="contact_person" class="label">Contact person</label>
-          <input id="contact_person" name="contact_person" class="input" type="text"
-                 placeholder="Name" value="<%= (f.contact_person || '') %>">
+          <label for="serial_number" class="label">Serial Number <span class="required">*</span></label>
+          <input id="serial_number" name="serial_number" class="input" type="text" required
+                 placeholder="e.g. SN123456789" value="<%= (f.serial_number || '') %>">
         </div>
       </div>
 
-      <div class="row">
-        <div class="field half">
-          <label for="phone" class="label">Phone</label>
-          <input id="phone" name="phone" class="input" type="tel"
-                 placeholder="+1 (555) 555-5555" value="<%= (f.phone || '') %>">
-        </div>
-
-        <div class="field half">
-          <label for="email" class="label">Email</label>
-          <input id="email" name="email" class="input" type="email"
-                 placeholder="contact@example.com" value="<%= (f.email || '') %>">
-        </div>
+      <div class="field">
+        <label for="date" class="label">Date <span class="required">*</span></label>
+        <input id="date" name="date" class="input" type="date" required
+               value="<%= (f.date || '') %>">
       </div>
 
       <div class="actions">

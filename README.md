@@ -1,10 +1,10 @@
-# Office Records Management System
+# Device Records Management System
 
-A minimal, clean office record management application built with Express, TypeScript, and SQLite.
+A minimal, clean device record management application built with Express, TypeScript, and SQLite.
 
 ## Features
 
-- Add office records (company, address, city, contact person, phone, email)
+- Add device records (name, model, quantity, serial number, date)
 - View all saved records in a clean table
 - JSON API endpoint for external access
 - Minimalistic flat UI with FigTree Google Font
@@ -26,7 +26,7 @@ siwes-project/
 │   ├── css/
 │   │   └── styles.css          # Minimal flat styles
 │   ├── data/
-│   │   └── offices.db          # SQLite database (auto-created)
+│   │   └── devices.db          # SQLite database (auto-created)
 │   ├── templates/
 │   │   ├── form.ejs            # Form page
 │   │   ├── records.ejs         # Records list page
@@ -81,24 +81,23 @@ npm start
 ## Available Routes
 
 - `GET /` - Redirects to the form
-- `GET /form` - Display the form to add a new office record
-- `POST /form` - Submit a new office record
-- `GET /records` - View all saved office records
+- `GET /form` - Display the form to add a new device record
+- `POST /form` - Submit a new device record
+- `GET /records` - View all saved device records
 - `GET /api/records` - JSON API endpoint (returns all records)
 
 ## Database Schema
 
-The `offices` table contains:
+The `devices` table contains:
 
-| Field           | Type    | Required |
+| Field          | Type    | Required |
 |----------------|---------|----------|
 | id             | INTEGER | Auto     |
-| company        | TEXT    | Yes      |
-| address        | TEXT    | No       |
-| city           | TEXT    | No       |
-| contact_person | TEXT    | No       |
-| phone          | TEXT    | No       |
-| email          | TEXT    | No       |
+| name           | TEXT    | Yes      |
+| model          | TEXT    | Yes      |
+| quantity       | INTEGER | Yes      |
+| serial_number  | TEXT    | Yes      |
+| date           | TEXT    | Yes      |
 | created_at     | TEXT    | Auto     |
 
 ## Environment Variables
@@ -112,7 +111,7 @@ PORT=3000 npm run dev
 
 ## Notes
 
-- Database file is stored at `src/data/offices.db`
+- Database file is stored at `src/data/devices.db`
 - Use **npm** instead of pnpm for better native module build support
 - The app uses `better-sqlite3` for synchronous, fast SQLite operations
 - All templates use the FigTree font from Google Fonts
